@@ -20,13 +20,13 @@
 
 ```bash
 # 显示帮助信息
-./pgdump-v1.2-linux-amd64 --help
+./pgdumper --help
 
 # 执行分库备份（每个数据库单独备份）
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 
 # 执行全库备份（使用 pg_dumpall）
-./pgdump-v1.2-linux-amd64 --all
+./pgdumper --all
 ```
 
 ### 命令选项
@@ -171,7 +171,7 @@ export PGUSER=postgres         # 数据库用户名
 export PGPASSWORD=yourpassword # 数据库密码（可选，建议使用 .pgpass 文件）
 
 # 执行备份
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 ```
 
 **环境变量说明**：
@@ -187,13 +187,13 @@ export PGPASSWORD=yourpassword # 数据库密码（可选，建议使用 .pgpass
 
 ```bash
 # 方式 1: 直接在命令行设置（仅本次有效）
-PGHOST=192.168.1.100 PGPORT=5432 PGUSER=postgres ./pgdump-v1.2-linux-amd64 --dbs
+PGHOST=192.168.1.100 PGPORT=5432 PGUSER=postgres ./pgdumper --dbs
 
 # 方式 2: 导出环境变量（当前会话有效）
 export PGHOST=192.168.1.100
 export PGPORT=5432
 export PGUSER=postgres
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 
 # 方式 3: 在 ~/.bashrc 或 ~/.bash_profile 中设置（永久生效）
 echo 'export PGHOST=192.168.1.100' >> ~/.bashrc
@@ -229,7 +229,7 @@ export PGPORT=5432
 export PGUSER=postgres
 # 不需要设置 PGPASSWORD，会从 .pgpass 文件读取
 
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 ```
 
 **.pgpass 文件格式说明**：
@@ -251,7 +251,7 @@ hostname:port:database:username:password
 
 ```bash
 export PGDATABASE="postgresql://postgres:password@192.168.1.100:5432/postgres"
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 ```
 
 #### 配置优先级
@@ -282,7 +282,7 @@ db_info
 
 **执行备份**：
 ```bash
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 ```
 
 **输出示例**：
@@ -304,7 +304,7 @@ Deleted 0 old dbs backup files
 **删除或不创建 db.txt 文件**，执行备份：
 
 ```bash
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 ```
 
 **输出示例**：
@@ -320,7 +320,7 @@ Dumping database db_auth at 2025-11-13 15:30:26
 ### 示例 3：全库备份
 
 ```bash
-./pgdump-v1.2-linux-amd64 --all
+./pgdumper --all
 ```
 
 **输出示例**：
@@ -341,7 +341,7 @@ all=-5
 
 **执行备份**：
 ```bash
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 ```
 
 **输出示例**：
@@ -364,7 +364,7 @@ Found 3 databases to backup
 rm archive-rules
 
 # 执行备份
-./pgdump-v1.2-linux-amd64 --dbs
+./pgdumper --dbs
 ```
 
 **输出示例**：

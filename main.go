@@ -231,7 +231,7 @@ func cleanOldBackups(backupType string, retentionDays int) error {
 }
 
 func printHelp() {
-	fmt.Println("Usage: pgdump [OPTIONS]")
+	fmt.Println("Usage: pgdumper [OPTIONS]")
 	fmt.Println("")
 	fmt.Println("Options:")
 	fmt.Println("  --dbs      Backup each database separately except template database")
